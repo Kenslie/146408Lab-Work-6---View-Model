@@ -16,45 +16,19 @@ import com.google.android.material.navigation.NavigationView
 class MainActivity : AppCompatActivity() {
 
     private lateinit var drawerLayout: DrawerLayout
-    private val viewModel: TenantViewModel by viewModels()  // ViewModel instance
+    private val viewModel: TenantViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Drawer and Toolbar setup
-        drawerLayout = findViewById(R.id.drawer_layout)
-        val toolbar: Toolbar = findViewById(R.id.toolbar)
-        val navView: NavigationView = findViewById(R.id.nav_view)
-        setSupportActionBar(toolbar)
 
-        toolbar.setNavigationOnClickListener {
-            drawerLayout.openDrawer(GravityCompat.START)
-        }
-
-        navView.setNavigationItemSelectedListener { menuItem ->
-            when (menuItem.itemId) {
-                R.id.nav_home -> {
-                    Toast.makeText(this, "Dashboard clicked", Toast.LENGTH_SHORT).show()
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                    true
-                }
-                R.id.nav_settings -> {
-                    Toast.makeText(this, "Settings clicked", Toast.LENGTH_SHORT).show()
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                    true
-                }
-                R.id.nav_logout -> {
-                    Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show()
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                    true
-                }
-                else -> false
-            }
-        }
-
-        // UI Elements
         val firstNameEditText = findViewById<EditText>(R.id.editTextFirstName)
+
+
+        val secondNameEditText = findViewById<EditText>(R.id.editTextText3)
+        val apartmentEditText = findViewById<EditText>(R.id.ApartmentNumber)
+
         val addTenantButton = findViewById<Button>(R.id.button9)
         val outputTextView = findViewById<TextView>(R.id.textView8)
         val openSecondActivity = findViewById<Button>(R.id.WelcomeScreen)
@@ -67,14 +41,22 @@ class MainActivity : AppCompatActivity() {
         // Add Tenant button updates ViewModel
         addTenantButton.setOnClickListener {
             val firstNameInput = firstNameEditText.text.toString()
-            viewModel.setFirstName(firstNameInput)  // update ViewModel
+            viewModel.setFirstName(firstNameInput)
         }
 
-        // Welcome button opens SecondActivity
+        // 2. 🚀 IMPLEMENT LAB REQUIREMENT: Pass all three values to SecondActivity
         openSecondActivity.setOnClickListener {
             val firstNameInput = firstNameEditText.text.toString()
+            val secondNameInput = secondNameEditText.text.toString()
+            val apartmentInput = apartmentEditText.text.toString()
+
             val intent = Intent(this, SecondActivity::class.java)
+
+
             intent.putExtra("TENANT_NAME", firstNameInput)
+            intent.putExtra("TENANT_SECOND_NAME", secondNameInput)
+            intent.putExtra("TENANT_APARTMENT", apartmentInput)
+
             startActivity(intent)
         }
     }
